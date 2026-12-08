@@ -1,0 +1,230 @@
+/* ==========================================================================
+   THE GARDEN BETWEEN DAYLIGHT & STARLIGHT — DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --midnight-navy: #0b1026;
+  --deep-violet: #251749;
+  --twilight-indigo: #392467;
+  --lavender: #c2b0f2;
+  --rose-pink: #f48fb1;
+  --rose-deep: #d85a82;
+  --champagne-gold: #f6d799;
+  --soft-peach: #fad4be;
+  --sage-green: #87ad8d;
+  --emerald-deep: #315241;
+  --sunlight-yellow: #ffe787;
+  --sky-day-top: #58b4ff;
+  --sky-day-mid: #a8dcff;
+  --sky-day-horizon: #fff1cf;
+
+  /* UI & Surface Tokens */
+  --ink-light: #fffaf4;
+  --ink-dark: #1f1a24;
+  --ink-muted: rgba(255, 250, 244, 0.82);
+  --glass-bg: rgba(18, 16, 40, 0.44);
+  --glass-bg-day: rgba(255, 250, 244, 0.72);
+  --glass-border: rgba(246, 215, 153, 0.36);
+  --glass-shadow: 0 20px 50px rgba(7, 10, 28, 0.38);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Caveat', cursive;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--midnight-navy);
+  color: var(--ink-light);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle film-grain overlay for storybook warmth */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Typography Hierarchy */
+.story-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.15rem, 5.2vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-shadow: 0 6px 28px rgba(11, 16, 38, 0.45);
+}
+
+.story-subtitle {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(0.98rem, 1.8vw, 1.22rem);
+  line-height: 1.6;
+  max-width: 36rem;
+  opacity: 0.94;
+}
+
+.story-script {
+  font-family: var(--font-script);
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  color: var(--champagne-gold);
+}
+
+/* ==========================================================================
+   MAGICAL BUTTON SYSTEM
+   ========================================================================== */
+.magic-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2.15rem;
+  border: 1.5px solid rgba(246, 215, 153, 0.65);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  letter-spacing: 0.02em;
+  color: var(--ink-light);
+  cursor: pointer;
+  overflow: hidden;
+  background: linear-gradient(125deg, #d85a82, #8a56ac, #d85a82);
+  background-size: 220% 220%;
+  box-shadow:
+    0 10px 28px rgba(216, 90, 130, 0.35),
+    0 0 22px rgba(246, 215, 153, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.35s var(--ease-spring),
+    box-shadow 0.35s var(--ease-soft),
+    border-color 0.35s var(--ease-soft);
+  animation: gradientShift 6s ease infinite, breatheGlow 3.6s ease-in-out infinite;
+  z-index: 2;
+}
+
+.magic-btn:hover {
+  transform: translateY(-4px) scale(1.035);
+  border-color: var(--champagne-gold);
+  box-shadow:
+    0 16px 36px rgba(216, 90, 130, 0.48),
+    0 0 34px rgba(246, 215, 153, 0.52),
+    inset 0 1px 2px rgba(255, 255, 255, 0.55);
+}
+
+.magic-btn:active {
+  transform: translateY(1px) scale(0.975);
+}
+
+.magic-btn:focus-visible {
+  outline: 2px solid var(--champagne-gold);
+  outline-offset: 4px;
+}
+
+.magic-btn--secondary {
+  background: linear-gradient(125deg, rgba(44, 34, 86, 0.88), rgba(74, 53, 128, 0.88), rgba(44, 34, 86, 0.88));
+  background-size: 220% 220%;
+  border-color: rgba(194, 176, 242, 0.65);
+  box-shadow:
+    0 10px 26px rgba(11, 16, 38, 0.45),
+    0 0 18px rgba(194, 176, 242, 0.28);
+}
+
+.magic-btn--secondary:hover {
+  border-color: var(--lavender);
+  box-shadow:
+    0 16px 34px rgba(11, 16, 38, 0.58),
+    0 0 30px rgba(194, 176, 242, 0.48);
+}
+
+.magic-btn--yes {
+  min-width: 165px;
+  padding: 1.05rem 2.4rem;
+  font-size: 1.15rem;
+  background: linear-gradient(125deg, #e05d86, #f0936f, #e05d86);
+  background-size: 220% 220%;
+}
+
+.magic-btn--no {
+  min-width: 165px;
+  padding: 1.05rem 2.4rem;
+  font-size: 1.15rem;
+  background: linear-gradient(125deg, #352968, #584699, #352968);
+  background-size: 220% 220%;
+  border-color: rgba(194, 176, 242, 0.65);
+}
+
+/* Ripple circle injected on click */
+.btn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: radial-gradient(circle, rgba(255, 250, 244, 0.65) 0%, rgba(246, 215, 153, 0) 70%);
+  pointer-events: none;
+  animation: rippleExpand 0.65s ease-out forwards;
+}
+
+/* Ghost / Subtle Control Button */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 250, 244, 0.28);
+  background: rgba(15, 18, 42, 0.48);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink-light);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-spring), background 0.25s, border-color 0.25s;
+}
+
+.pill-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(28, 30, 68, 0.72);
+  border-color: var(--champagne-gold);
+}
+
+.pill-btn:active {
+  transform: scale(0.96);
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

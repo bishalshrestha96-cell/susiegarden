@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{{ config.project_title }} — For {{ config.recipient_name }}</title>
+
+  <!-- Editorial Storybook Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/design-system.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/scenes.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}" />
+
+  <!-- GSAP & MotionPathPlugin -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/MotionPathPlugin.min.js" defer></script>
+
+  <!-- Central Config Injection -->
+  <script>
+    window.STORY_CONFIG = {{ config | tojson }};
+  </script>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Subtle Film Grain -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- Canvas Particle Layer -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Scene Transition Veil -->
+    <div id="scene-transition-veil" aria-hidden="true"></div>
+
+    <!-- Top HUD -->
+    <header class="top-hud">
+      <div class="chapter-badge">
+        <span class="chapter-dot" aria-hidden="true"></span>
+        <span id="chapter-label">Chapter I · Daylight &amp; Starlight</span>
+      </div>
+      <div class="hud-group">
+        <button id="audio-toggle-btn" class="pill-btn" type="button" aria-pressed="false" title="Toggle gentle music box">
+          🔇 Music: Muted
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         PAGE 01 — WELCOME TO SUSIE'S WORLD
+         ==================================================================== -->
+    <section id="scene-1" class="scene scene--welcome is-active is-day" aria-label="Welcome to Susie's World">
+      <div class="scene-layers">
+        <svg class="scene-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="p1DayGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4da8ff" />
+              <stop offset="55%" stop-color="#9bd8ff" />
+              <stop offset="100%" stop-color="#fff0cc" />
+            </linearGradient>
+            <linearGradient id="p1NightGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#090e24" />
+              <stop offset="55%" stop-color="#221749" />
+              <stop offset="100%" stop-color="#4a2b6e" />
+            </linearGradient>
+            <radialGradient id="p1SunHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff6b3" stop-opacity="0.95" />
+              <stop offset="55%" stop-color="#ffe074" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#ffe074" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="p1MoonHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff9e2" stop-opacity="0.95" />
+              <stop offset="50%" stop-color="#c2b0f2" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#c2b0f2" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="p1HillFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7fa98c" />
+              <stop offset="100%" stop-color="#4e7a62" />
+            </linearGradient>
+            <linearGradient id="p1HillNear" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6fa376" />
+              <stop offset="100%" stop-color="#355e49" />
+            </linearGradient>
+            <linearGradient id="p1StreamGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#a8e6ff" />
+              <stop offset="100%" stop-color="#5db4e6" />
+            </linearGradient>
+          </defs>
+
+          <!-- Day Sky & Night Sky -->
+          <rect width="1440" height="900" fill="url(#p1DayGrad)" />
+          <rect id="p1-sky-night" width="1440" height="900" fill="url(#p1NightGrad)" opacity="0" />
+
+          <!-- Twinkling Stars (Night) -->
+          <g id="p1-stars" opacity="0">
+            <circle class="anim-star" cx="140" cy="110" r="2.2" fill="#fffaf0" />
+            <circle class="anim-star" cx="290" cy="175" r="1.8" fill="#f6d799" style="animation-delay:0.6s" />
+            <circle class="anim-star" cx="460" cy="95" r="2.5" fill="#fffaf0" style="animation-delay:1.1s" />
+            <circle class="anim-star" cx="640" cy="150" r="1.7" fill="#c2b0f2" style="animation-delay:0.4s" />
+            <circle class="anim-star" cx="840" cy="85" r="2.4" fill="#fffaf0" style="animation-delay:1.5s" />
+            <circle class="anim-star" cx="1010" cy="160" r="2" fill="#f6d799" style="animation-delay:0.8s" />
+            <circle class="anim-star" cx="1290" cy="120" r="2.3" fill="#fffaf0" style="animation-delay:1.9s" />
+            <circle class="anim-star" cx="530" cy="230" r="1.6" fill="#fffaf0" style="animation-delay:1.3s" />
+            <circle class="anim-star" cx="920" cy="220" r="1.9" fill="#c2b0f2" style="animation-delay:0.2s" />
+          </g>
+
+          <!-- Sun & Moon -->
+          <g id="p1-sun-group" transform="translate(1150, 175)">
+            <circle r="135" fill="url(#p1SunHalo)" />
+            <circle r="52" fill="#ffe98a" />
+          </g>
+          <g id="p1-moon-group" transform="translate(1150, 165)" opacity="0" style="transform: translate(1150px, 345px)">
+            <circle r="120" fill="url(#p1MoonHalo)" />
+            <circle r="44" fill="#fff8de" />
+            <circle cx="16" cy="-10" r="36" fill="#171238" opacity="0.22" />
+          </g>
+
+          <!-- Moving Clouds -->
+          <g id="p1-clouds" class="anim-cloud" opacity="0.9">
+            <path d="M180,190 Q210,150 260,165 Q295,135 340,165 Q380,160 390,195 Z" fill="#ffffff" opacity="0.82" />
+            <path d="M720,145 Q755,112 800,126 Q840,98 885,128 Q920,126 930,155 Z" fill="#ffffff" opacity="0.72" />
+          </g>
+
+          <!-- Distant Fantasy Castle -->
+          <g class="parallax-layer" data-depth="8" transform="translate(960, 295)">
+            <path d="M40,210 L40,115 L65,115 L65,75 L82,35 L99,75 L99,115 L130,115 L130,60 L150,15 L170,60 L170,115 L205,115 L205,82 L222,45 L239,82 L239,210 Z" fill="#5b5485" opacity="0.82" />
+            <polygon points="82,35 72,62 92,62" fill="#d87093" />
+            <polygon points="150,15 138,48 162,48" fill="#f48fb1" />
+            <polygon points="222,45 212,72 232,72" fill="#d87093" />
+            <g id="p1-castle-windows" opacity="0.15">
+              <rect x="78" y="135" width="9" height="16" rx="4" fill="#ffe787" />
+              <rect x="145" y="95" width="11" height="20" rx="5" fill="#ffe787" />
+              <rect x="145" y="140" width="11" height="20" rx="5" fill="#ffe787" />
+              <rect x="217" y="135" width="9" height="16" rx="4" fill="#ffe787" />
+            </g>
+          </g>
+
+          <!-- Rolling Hills & Pathway -->
+          <path class="parallax-layer" data-depth="12" d="M0,530 Q360,440 760,515 T1440,485 L1440,900 L0,900 Z" fill="url(#p1HillFar)" />
+          <path class="parallax-layer" data-depth="18" d="M0,610 Q410,545 860,615 T1440,585 L1440,900 L0,900 Z" fill="url(#p1HillNear)" />
+
+          <!-- Flowing Stream -->
+          <path d="M0,745 Q280,695 520,765 T1120,835 L1440,860 L1440,900 L0,900 Z" fill="url(#p1StreamGrad)" opacity="0.78" />
+          <path class="anim-water" d="M120,765 Q240,745 360,770" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.65" />
+          <path class="anim-water" d="M560,795 Q680,778 800,805" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.55" style="animation-delay:1.4s" />
+
+          <!-- Winding Garden Pathway -->
+          <path d="M680,900 Q720,760 850,690 Q980,625 1070,510 L1110,510 Q1035,635 925,705 Q815,775 795,900 Z" fill="#ebd6be" opacity="0.88" />
+
+          <!-- Cherry Blossom Trees (Left & Right) -->
+          <g class="anim-sway parallax-layer" data-depth="24" transform="translate(120, 360)">
+            <path d="M90,340 Q105,240 85,150 Q120,120 155,85" stroke="#5b3e38" stroke-width="22" stroke-linecap="round" fill="none" />
+            <circle cx="70" cy="110" r="85" fill="#f9bfd3" opacity="0.92" />
+            <circle cx="150" cy="85" r="78" fill="#f48fb1" opacity="0.86" />
+            <circle cx="115" cy="150" r="68" fill="#fad4be" opacity="0.88" />
+          </g>
+          <g class="anim-sway parallax-layer" data-depth="24" transform="translate(1150, 390)" style="animation-delay:1.5s">
+            <path d="M120,320 Q110,230 130,140" stroke="#5b3e38" stroke-width="18" stroke-linecap="round" fill="none" />
+            <circle cx="120" cy="100" r="75" fill="#f9bfd3" opacity="0.9" />
+            <circle cx="185" cy="125" r="62" fill="#f48fb1" opacity="0.84" />
+          </g>
+
+          <!-- Foreground Wildflowers & Roses -->
+          <g class="parallax-layer" data-depth="30">
+            <circle cx="190" cy="825" r="14" fill="#f48fb1" />
+            <circle cx="235" cy="845" r="11" fill="#ffe787" />
+            <circle cx="285" cy="830" r="13" fill="#c2b0f2" />
+            <circle cx="1180" cy="820" r="15" fill="#f48fb1" />
+            <circle cx="1235" cy="842" r="12" fill="#fad4be" />
+            <circle cx="1285" cy="824" r="14" fill="#ffe787" />
+          </g>
+
+          <!-- Night Atmosphere Tint -->
+          <rect id="p1-night-tint" width="1440" height="900" fill="#0b1026" opacity="0" pointer-events="none" />
+        </svg>
+      </div>
+
+      <!-- Day/Night Toggle (Upper Right below HUD or beside) -->
+      <div style="position: fixed; top: max(4.2rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 60;">
+        <button id="day-night-toggle" class="day-night-toggle" type="button" aria-label="Toggle Day and Night mode">
+          <span class="toggle-icon">☀️</span>
+          <span class="toggle-label">Day Mode</span>
+        </button>
+      </div>
+
+      <div class="scene-ui">
+        <div class="editorial-card">
+          <p class="story-script" style="margin-bottom: 0.45rem;">The Garden Between Daylight &amp; Starlight</p>
+          <h1 class="story-title">{{ config.welcome.headline }}</h1>
+          <p class="story-subtitle" style="margin: 1rem auto 0;">{{ config.welcome.subtitle }}</p>
+          <div class="cta-wrap">
+            <button id="btn-begin" class="magic-btn" type="button" data-burst="petal">
+              <span>{{ config.welcome.cta }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 02 — THE SECRET GARDEN
+         ==================================================================== -->
+    <section id="scene-2" class="scene scene--garden" aria-label="The Secret Garden">
+      <div class="scene-layers">
+        <svg class="scene-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="p2Sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#19163b" />
+              <stop offset="55%" stop-color="#2e315e" />
+              <stop offset="100%" stop-color="#5d4c7a" />
+            </linearGradient>
+            <radialGradient id="lanternGlowGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe98a" stop-opacity="0.95" />
+              <stop offset="45%" stop-color="#f6d799" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#f6d799" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <rect width="1440" height="900" fill="url(#p2Sky)" />
+
+          <!-- Distant Glowing Canopy -->
+          <g class="parallax-layer" data-depth="10">
+            <ellipse cx="280" cy="420" rx="340" ry="220" fill="#233c3b" opacity="0.72" />
+            <ellipse cx="1160" cy="430" rx="360" ry="230" fill="#233c3b" opacity="0.72" />
+            <ellipse cx="720" cy="480" rx="480" ry="180" fill="#2c4a43" opacity="0.82" />
+          </g>
+
+          <!-- Small Waterfall & Stream -->
+          <g class="parallax-layer" data-depth="14">
+            <path d="M1080,470 Q1120,560 1090,660 L1185,660 Q1200,560 1150,470 Z" fill="#82d8ff" opacity="0.58" />
+            <path d="M0,715 Q420,665 820,730 T1440,700 L1440,900 L0,900 Z" fill="#24485c" opacity="0.88" />
+            <path class="anim-water" d="M360,760 Q520,740 680,765" stroke="#a8e6ff" stroke-width="3" fill="none" opacity="0.55" />
+          </g>
+
+          <!-- Romantic Wooden Bridge -->
+          <g class="parallax-layer" data-depth="18" transform="translate(470, 565)">
+            <path d="M0,120 Q250,45 500,120" stroke="#7d533d" stroke-width="26" fill="none" />
+            <path d="M20,90 Q250,18 480,90" stroke="#9e6d52" stroke-width="8" fill="none" />
+            <line x1="80" y1="68" x2="80" y2="108" stroke="#6b4432" stroke-width="8" />
+            <line x1="250" y1="35" x2="250" y2="82" stroke="#6b4432" stroke-width="8" />
+            <line x1="420" y1="68" x2="420" y2="108" stroke="#6b4432" stroke-width="8" />
+          </g>
+
+          <!-- Winding Stone Pathway -->
+          <path class="parallax-layer" data-depth="20" d="M240,900 Q340,760 470,685 L520,695 Q410,775 350,900 Z" fill="#cdbba7" opacity="0.85" />
+
+          <!-- Flowering Trees Framing Left & Right -->
+          <g class="anim-sway parallax-layer" data-depth="24">
+            <path d="M60,900 Q80,550 180,320" stroke="#483236" stroke-width="28" fill="none" />
+            <circle cx="170" cy="280" r="120" fill="#e98db2" opacity="0.88" />
+            <circle cx="90" cy="340" r="95" fill="#c2b0f2" opacity="0.82" />
+            <circle cx="250" cy="340" r="85" fill="#fff0f6" opacity="0.78" />
+          </g>
+
+          <!-- 3 Interactive Glowing Lanterns -->
+          <g class="garden-lantern interactive-hotspot" transform="translate(335, 595)">
+            <circle class="lantern-glow" cx="0" cy="0" r="78" fill="url(#lanternGlowGrad)" opacity="0.35" />
+            <line x1="0" y1="-45" x2="0" y2="65" stroke="#4a3a35" stroke-width="6" />
+            <rect x="-14" y="-22" width="28" height="36" rx="6" fill="#ffe98a" stroke="#5a4236" stroke-width="3" />
+          </g>
+          <g class="garden-lantern interactive-hotspot" transform="translate(720, 535)">
+            <circle class="lantern-glow" cx="0" cy="0" r="82" fill="url(#lanternGlowGrad)" opacity="0.35" />
+            <line x1="0" y1="-40" x2="0" y2="55" stroke="#4a3a35" stroke-width="6" />
+            <rect x="-14" y="-22" width="28" height="36" rx="6" fill="#ffe98a" stroke="#5a4236" stroke-width="3" />
+          </g>
+          <g class="garden-lantern interactive-hotspot" transform="translate(1055, 590)">
+            <circle class="lantern-glow" cx="0" cy="0" r="78" fill="url(#lanternGlowGrad)" opacity="0.35" />
+            <line x1="0" y1="-45" x2="0" y2="65" stroke="#4a3a35" stroke-width="6" />
+            <rect x="-14" y="-22" width="28" height="36" rx="6" fill="#ffe98a" stroke="#5a4236" stroke-width="3" />
+          </g>
+
+          <!-- 3 Interactive Blooming Flowers -->
+          <g class="garden-flower interactive-hotspot" transform="translate(230, 770)">
+            <path d="M0,0 Q-6,35 0,70" stroke="#6aa175" stroke-width="6" fill="none" />
+            <circle class="petal-bloom" cx="-16" cy="-6" r="16" fill="#f48fb1" />
+            <circle class="petal-bloom" cx="16" cy="-6" r="16" fill="#f48fb1" />
+            <circle class="petal-bloom" cx="0" cy="-20" r="16" fill="#fad4be" />
+            <circle cx="0" cy="-4" r="9" fill="#ffe787" />
+          </g>
+          <g class="garden-flower interactive-hotspot" transform="translate(560, 785)">
+            <path d="M0,0 Q5,35 0,70" stroke="#6aa175" stroke-width="6" fill="none" />
+            <circle class="petal-bloom" cx="-16" cy="-6" r="16" fill="#c2b0f2" />
+            <circle class="petal-bloom" cx="16" cy="-6" r="16" fill="#c2b0f2" />
+            <circle class="petal-bloom" cx="0" cy="-20" r="16" fill="#fff0f6" />
+            <circle cx="0" cy="-4" r="9" fill="#ffe787" />
+          </g>
+          <g class="garden-flower interactive-hotspot" transform="translate(1220, 775)">
+            <path d="M0,0 Q-4,35 0,70" stroke="#6aa175" stroke-width="6" fill="none" />
+            <circle class="petal-bloom" cx="-16" cy="-6" r="16" fill="#f48fb1" />
+            <circle class="petal-bloom" cx="16" cy="-6" r="16" fill="#f48fb1" />
+            <circle class="petal-bloom" cx="0" cy="-20" r="16" fill="#fad4be" />
+            <circle cx="0" cy="-4" r="9" fill="#ffe787" />
+          </g>
+
+          <!-- 3 Hidden Romantic Keepsakes -->
+          <g class="hidden-keepsake interactive-hotspot" transform="translate(880, 760)" title="Click to discover a secret">
+            <circle cx="0" cy="0" r="24" fill="#ffe787" opacity="0.22" />
+            <rect x="-8" y="-12" width="16" height="24" rx="5" fill="#d9f4ff" stroke="#f6d799" stroke-width="2" />
+            <rect x="-4" y="-16" width="8" height="5" fill="#b87a56" />
+          </g>
+          <g class="hidden-keepsake interactive-hotspot" transform="translate(720, 620)" title="Click to discover a secret">
+            <circle cx="0" cy="0" r="20" fill="#f48fb1" opacity="0.25" />
+            <path d="M0,10 C-14,-2 -7,-14 0,-5 C7,-14 14,-2 0,10 Z" fill="#f48fb1" stroke="#fffaf0" stroke-width="1.5" />
+          </g>
+          <g class="hidden-keepsake interactive-hotspot" transform="translate(1310, 680)" title="Click to discover a secret">
+            <circle cx="0" cy="0" r="22" fill="#c2b0f2" opacity="0.25" />
+            <polygon points="0,-14 4,-4 15,-4 6,3 9,14 0,7 -9,14 -6,3 -15,-4 -4,-4" fill="#f6d799" />
+          </g>
+
+          <!-- Butterflies on Curved MotionPaths -->
+          <g id="p2-butterfly-1" class="interactive-hotspot" transform="translate(420, 460)">
+            <g class="butterfly-wings">
+              <ellipse cx="-10" cy="-5" rx="11" ry="7" fill="#f48fb1" />
+              <ellipse cx="10" cy="-5" rx="11" ry="7" fill="#f48fb1" />
+              <ellipse cx="-8" cy="6" rx="8" ry="5" fill="#f6d799" />
+              <ellipse cx="8" cy="6" rx="8" ry="5" fill="#f6d799" />
+            </g>
+          </g>
+          <g id="p2-butterfly-2" class="interactive-hotspot" transform="translate(980, 440)">
+            <g class="butterfly-wings" style="animation-delay:0.15s">
+              <ellipse cx="-10" cy="-5" rx="11" ry="7" fill="#c2b0f2" />
+              <ellipse cx="10" cy="-5" rx="11" ry="7" fill="#c2b0f2" />
+              <ellipse cx="-8" cy="6" rx="8" ry="5" fill="#a8e6ff" />
+              <ellipse cx="8" cy="6" rx="8" ry="5" fill="#a8e6ff" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div id="romantic-toast" class="romantic-toast" role="status" aria-live="polite"></div>
+
+      <div class="scene-ui">
+        <div class="garden-header">
+          <h2 class="story-title">{{ config.garden.headline }}</h2>
+          <p class="story-subtitle" style="margin: 0.45rem auto 0;">{{ config.garden.subtitle }}</p>
+        </div>
+
+        <div class="garden-controls">
+          <div class="discovery-pill">
+            <span id="discovery-count">0 / 6 Discovered</span>
+            <div class="discovery-bar"><div id="discovery-bar-fill" class="discovery-bar-fill"></div></div>
+          </div>
+          <button id="btn-garden-continue" class="magic-btn" type="button" data-burst="petal">
+            <span>{{ config.garden.cta }}</span>
+          </button>
+          <button id="btn-garden-skip" class="pill-btn" type="button">Skip →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 03 — SOMEONE HAS A FLOWER FOR YOU (CONSISTENT SVG BOY)
+         ==================================================================== -->
+    <section id="scene-3" class="scene scene--flower" aria-label="Someone Has a Flower for You">
+      <div class="scene-layers">
+        <svg id="p3-stage-svg" class="scene-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="p3Bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#18173c" />
+              <stop offset="60%" stop-color="#2b265a" />
+              <stop offset="100%" stop-color="#3c4c48" />
+            </linearGradient>
+            <radialGradient id="p3Spot" cx="50%" cy="62%" r="42%">
+              <stop offset="0%" stop-color="#ffe7b3" stop-opacity="0.45" />
+              <stop offset="55%" stop-color="#f48fb1" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#18173c" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <rect width="1440" height="900" fill="url(#p3Bg)" />
+          <ellipse cx="720" cy="790" rx="520" ry="130" fill="#2e4b3f" />
+          <path d="M520,900 Q650,740 720,680 Q790,740 920,900 Z" fill="#d8c3ae" opacity="0.65" />
+          <circle id="p3-spotlight" cx="720" cy="560" r="360" fill="url(#p3Spot)" opacity="0.25" />
+
+          <!-- CONSISTENT ORIGINAL CARTOON BOY (Brown messy hair, blue hoodie, pink rose) -->
+          <g id="p3-boy-group" transform="translate(720, 585)">
+            <!-- Soft ground shadow -->
+            <ellipse cx="0" cy="175" rx="52" ry="13" fill="#0d0e22" opacity="0.45" />
+
+            <!-- Legs -->
+            <g id="p3-boy-leg-l" transform="translate(-18, 92)">
+              <rect x="-10" y="0" width="20" height="72" rx="9" fill="#283354" />
+              <ellipse cx="-2" cy="76" rx="16" ry="9" fill="#f7f4ef" />
+            </g>
+            <g id="p3-boy-leg-r" transform="translate(18, 92)">
+              <rect x="-10" y="0" width="20" height="72" rx="9" fill="#283354" />
+              <ellipse cx="2" cy="76" rx="16" ry="9" fill="#f7f4ef" />
+            </g>
+
+            <!-- Hidden Flower Behind Back (initial) -->
+            <g id="p3-rose-hidden" transform="translate(42, 48) rotate(22)">
+              <line x1="0" y1="0" x2="0" y2="36" stroke="#5b9666" stroke-width="5" />
+              <circle cx="0" cy="-6" r="11" fill="#f48fb1" />
+            </g>
+
+            <!-- Left Arm -->
+            <g id="p3-boy-arm-l" transform="translate(-38, 12)">
+              <rect x="-11" y="0" width="21" height="68" rx="10" fill="#3a6bc2" />
+              <circle cx="0" cy="72" r="10" fill="#fbd4bc" />
+            </g>
+
+            <!-- Torso: Cozy Blue Hoodie -->
+            <path d="M-42,8 Q-44,-4 0,-4 Q44,-4 42,8 L38,98 Q0,104 -38,98 Z" fill="#4b7fd6" />
+            <path d="M-22,42 L22,42 L18,86 L-18,86 Z" fill="#3b6bc0" opacity="0.65" />
+            <!-- Hoodie Drawstrings -->
+            <line x1="-10" y1="6" x2="-12" y2="34" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" />
+            <line x1="10" y1="6" x2="12" y2="34" stroke="#fffaf0" stroke-width="3" stroke-linecap="round" />
+
+            <!-- Right Arm (brings flower forward) -->
+            <g id="p3-boy-arm-r" transform="translate(38, 12)">
+              <rect x="-10" y="0" width="21" height="68" rx="10" fill="#3a6bc2" />
+              <circle cx="0" cy="72" r="10" fill="#fbd4bc" />
+              <!-- Presented Pink Rose -->
+              <g id="p3-rose-presented" transform="translate(12, 54)" opacity="0">
+                <line x1="0" y1="18" x2="0" y2="-28" stroke="#6aa175" stroke-width="5" stroke-linecap="round" />
+                <ellipse cx="-10" cy="-4" rx="9" ry="5" fill="#87ad8d" transform="rotate(-25 -10 -4)" />
+                <g id="p3-rose-petals" transform="translate(0, -34)">
+                  <circle cx="-8" cy="2" r="10" fill="#f48fb1" />
+                  <circle cx="8" cy="2" r="10" fill="#f48fb1" />
+                  <circle cx="0" cy="-6" r="11" fill="#f9b4c9" />
+                  <circle cx="0" cy="0" r="6" fill="#d85a82" />
+                </g>
+              </g>
+            </g>
+
+            <!-- Head & Messy Brown Hair -->
+            <g id="p3-boy-head" transform="translate(0, -52)">
+              <rect x="-10" y="34" width="20" height="18" rx="6" fill="#fbd4bc" />
+              <circle cx="0" cy="0" r="46" fill="#fbd4bc" />
+              <!-- Hair -->
+              <path d="M-47,-6 Q-48,-52 0,-54 Q48,-52 47,-6 Q32,-26 12,-22 Q-6,-32 -22,-20 Q-36,-28 -47,-6 Z" fill="#5a3b2e" />
+              <path d="M-22,-48 Q-6,-64 12,-48 Q26,-60 36,-42" fill="#5a3b2e" />
+              <!-- Expressive Eyes -->
+              <circle cx="-16" cy="-2" r="5.5" fill="#2b1e2d" />
+              <circle cx="16" cy="-2" r="5.5" fill="#2b1e2d" />
+              <circle cx="-14" cy="-4" r="2" fill="#ffffff" />
+              <circle cx="18" cy="-4" r="2" fill="#ffffff" />
+              <!-- Eyelids for blinking -->
+              <g id="p3-boy-eyelids">
+                <rect x="-23" y="-9" width="14" height="14" rx="4" fill="#fbd4bc" />
+                <rect x="9" y="-9" width="14" height="14" rx="4" fill="#fbd4bc" />
+              </g>
+              <!-- Nervous Blush & Sweet Smile -->
+              <g id="p3-boy-blush" opacity="0.28">
+                <ellipse cx="-25" cy="11" rx="8" ry="4.5" fill="#f48fb1" />
+                <ellipse cx="25" cy="11" rx="8" ry="4.5" fill="#f48fb1" />
+              </g>
+              <path d="M-8,18 Q0,25 8,18" stroke="#6b3e3e" stroke-width="3" stroke-linecap="round" fill="none" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="scene-ui">
+        <div class="flower-dialogue-box">
+          <h2 id="p3-dialogue-1" class="story-title">{{ config.flower_scene.headline }}</h2>
+          <p id="p3-dialogue-2" class="story-subtitle" style="margin: 0.55rem auto 0;">{{ config.flower_scene.subtitle }}</p>
+        </div>
+      </div>
+
+      <div id="p3-next-wrap" class="cta-bottom">
+        <button id="btn-flower-next" class="magic-btn" type="button" data-burst="petal">
+          <span>{{ config.flower_scene.cta }}</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 04 — ONE LITTLE QUESTION
+         ==================================================================== -->
+    <section id="scene-4" class="scene scene--question" aria-label="One Little Question">
+      <div class="scene-layers">
+        <svg class="scene-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="p4Sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2c1d54" />
+              <stop offset="50%" stop-color="#6b3b75" />
+              <stop offset="100%" stop-color="#f2a6b8" />
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="900" fill="url(#p4Sky)" />
+
+          <!-- Garden Arch -->
+          <path d="M320,900 L320,380 Q320,120 720,120 Q1120,120 1120,380 L1120,900" stroke="#476e5a" stroke-width="34" fill="none" opacity="0.88" />
+          <g class="p4-arch-flower" transform="translate(360, 260)"><circle r="24" fill="#f48fb1" /><circle r="10" fill="#ffe787" /></g>
+          <g class="p4-arch-flower" transform="translate(520, 155)"><circle r="22" fill="#c2b0f2" /><circle r="9" fill="#ffe787" /></g>
+          <g class="p4-arch-flower" transform="translate(720, 120)"><circle r="28" fill="#fad4be" /><circle r="11" fill="#ffe787" /></g>
+          <g class="p4-arch-flower" transform="translate(920, 155)"><circle r="22" fill="#f48fb1" /><circle r="9" fill="#ffe787" /></g>
+          <g class="p4-arch-flower" transform="translate(1080, 260)"><circle r="24" fill="#c2b0f2" /><circle r="10" fill="#ffe787" /></g>
+        </svg>
+      </div>
+
+      <div class="scene-ui">
+        <div class="editorial-card">
+          <h2 class="story-title question-words" aria-label="{{ config.question_scene.question }}">
+            {% for word in config.question_scene.question.split(' ') %}
+              <span class="question-word">{{ word }}</span>
+            {% endfor %}
+          </h2>
+          <div id="p4-choices" class="choice-buttons">
+            <button id="btn-choice-yes" class="magic-btn magic-btn--yes" type="button" data-burst="heart">
+              <span>{{ config.question_scene.yes_label }}</span>
+            </button>
+            <button id="btn-choice-no" class="magic-btn magic-btn--no" type="button" data-burst="sleepy">
+              <span>{{ config.question_scene.no_label }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 05A — ENDING A: YES (ROMANTIC STARLIGHT)
+         ==================================================================== -->
+    <section id="scene-5-yes" class="scene scene--ending" aria-label="Romantic Starlight Ending">
+      <div class="scene-layers">
+        <svg id="p5a-stage-svg" class="scene-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="p5aSunset" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3c2a69" />
+              <stop offset="100%" stop-color="#d47392" />
+            </linearGradient>
+            <linearGradient id="p5aNight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#090d24" />
+              <stop offset="55%" stop-color="#1e1747" />
+              <stop offset="100%" stop-color="#36245e" />
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="900" fill="url(#p5aSunset)" />
+          <rect id="p5a-sky-night" width="1440" height="900" fill="url(#p5aNight)" opacity="0" />
+
+          <g id="p5a-stars" opacity="0">
+            <circle class="anim-star" cx="210" cy="140" r="2.3" fill="#fffaf0" />
+            <circle class="anim-star" cx="430" cy="95" r="2.0" fill="#f6d799" style="animation-delay:0.5s" />
+            <circle class="anim-star" cx="680" cy="120" r="2.5" fill="#fffaf0" style="animation-delay:1.1s" />
+            <circle class="anim-star" cx="950" cy="105" r="2.2" fill="#c2b0f2" style="animation-delay:0.8s" />
+            <circle class="anim-star" cx="1220" cy="160" r="2.4" fill="#fffaf0" style="animation-delay:1.4s" />
+          </g>
+
+          <g id="p5a-moon" transform="translate(1140, 170)" opacity="0">
+            <circle r="95" fill="#f6d799" opacity="0.22" />
+            <circle r="44" fill="#fff9e2" />
+          </g>
+
+          <ellipse cx="720" cy="820" rx="640" ry="140" fill="#1e3636" />
+
+          <!-- Consistent Boy Holding Rose to Heart -->
+          <g id="p5a-boy-group" transform="translate(720, 610)">
+            <ellipse cx="0" cy="160" rx="50" ry="12" fill="#070917" opacity="0.5" />
+            <rect x="-26" y="88" width="20" height="68" rx="9" fill="#283354" />
+            <rect x="6" y="88" width="20" height="68" rx="9" fill="#283354" />
+            <path d="M-40,8 Q-42,-4 0,-4 Q42,-4 40,8 L36,96 Q0,102 -36,96 Z" fill="#4b7fd6" />
+            <!-- Rose Held Close to Heart -->
+            <g transform="translate(6, 36) rotate(-18)">
+              <line x1="0" y1="22" x2="0" y2="-18" stroke="#6aa175" stroke-width="5" />
+              <circle cx="-7" cy="-22" r="9" fill="#f48fb1" />
+              <circle cx="7" cy="-22" r="9" fill="#f48fb1" />
+              <circle cx="0" cy="-28" r="10" fill="#f9b4c9" />
+            </g>
+            <!-- Head -->
+            <g transform="translate(0, -50)">
+              <circle cx="0" cy="0" r="45" fill="#fbd4bc" />
+              <path d="M-46,-6 Q-47,-51 0,-53 Q47,-51 46,-6 Q30,-25 10,-21 Q-8,-31 -22,-19 Q-36,-27 -46,-6 Z" fill="#5a3b2e" />
+              <circle cx="-15" cy="-2" r="5" fill="#2b1e2d" />
+              <circle cx="15" cy="-2" r="5" fill="#2b1e2d" />
+              <ellipse cx="-24" cy="10" rx="7" ry="4" fill="#f48fb1" opacity="0.6" />
+              <ellipse cx="24" cy="10" rx="7" ry="4" fill="#f48fb1" opacity="0.6" />
+              <path d="M-9,17 Q0,26 9,17" stroke="#6b3e3e" stroke-width="3" stroke-linecap="round" fill="none" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="scene-ui">
+        <div class="ending-card">
+          <h2 id="p5a-headline" class="story-title">{{ config.endings.yes.headline }}</h2>
+          <p id="p5a-subtitle" class="story-subtitle" style="margin: 0.7rem auto 0;">{{ config.endings.yes.subtitle }}</p>
+        </div>
+      </div>
+
+      <div id="p5a-actions" class="ending-actions">
+        <button class="magic-btn btn-open-letter" type="button" data-burst="heart">{{ config.endings.yes.cta }}</button>
+        <button class="pill-btn btn-replay" type="button">↺ Replay Story</button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 05B — ENDING B: NO (SURPRISE -> COSY BEDROOM SLEEP)
+         ==================================================================== -->
+    <section id="scene-5-no" class="scene scene--ending" aria-label="Cosy Sleeping Ending">
+      <div class="scene-layers">
+        <svg class="scene-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <!-- Phase 1: Garden Surprise & Walk-off -->
+          <g id="p5b-garden-phase">
+            <rect width="1440" height="900" fill="#231c49" />
+            <ellipse cx="720" cy="820" rx="640" ry="140" fill="#28423f" />
+            <g id="p5b-boy-walk" transform="translate(720, 610)">
+              <rect x="-26" y="88" width="20" height="68" rx="9" fill="#283354" />
+              <rect x="6" y="88" width="20" height="68" rx="9" fill="#283354" />
+              <path d="M-40,8 Q-42,-4 0,-4 Q42,-4 40,8 L36,96 Q0,102 -36,96 Z" fill="#4b7fd6" />
+              <g id="p5b-arm-flower" transform="translate(38, 12)">
+                <rect x="-9" y="0" width="18" height="62" rx="9" fill="#3a6bc2" />
+                <line x1="8" y1="54" x2="22" y2="20" stroke="#6aa175" stroke-width="4" />
+                <circle cx="24" cy="18" r="9" fill="#f48fb1" />
+              </g>
+              <g transform="translate(0, -50)">
+                <circle cx="0" cy="0" r="45" fill="#fbd4bc" />
+                <path d="M-46,-6 Q-47,-51 0,-53 Q47,-51 46,-6 Q30,-25 10,-21 Q-8,-31 -22,-19 Q-36,-27 -46,-6 Z" fill="#5a3b2e" />
+                <g id="p5b-eye-open">
+                  <circle cx="-15" cy="-2" r="5" fill="#2b1e2d" />
+                  <circle cx="15" cy="-2" r="5" fill="#2b1e2d" />
+                </g>
+                <g id="p5b-eye-surprise" opacity="0">
+                  <circle cx="-15" cy="-2" r="7.5" fill="#ffffff" />
+                  <circle cx="15" cy="-2" r="7.5" fill="#ffffff" />
+                  <circle cx="-15" cy="-2" r="4" fill="#2b1e2d" />
+                  <circle cx="15" cy="-2" r="4" fill="#2b1e2d" />
+                </g>
+                <path d="M-8,17 Q0,23 8,17" stroke="#6b3e3e" stroke-width="3" stroke-linecap="round" fill="none" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Phase 2: Cosy Nighttime Bedroom -->
+          <g id="p5b-bedroom-phase" opacity="0">
+            <rect width="1440" height="900" fill="#181533" />
+            <!-- Large Arched Window with Moon & Stars -->
+            <path d="M560,520 L560,310 Q560,170 720,170 Q880,170 880,310 L880,520 Z" fill="#0d1330" stroke="#473c6e" stroke-width="14" />
+            <circle cx="775" cy="270" r="34" fill="#fff8dc" />
+            <circle class="anim-star" cx="635" cy="255" r="2.2" fill="#fffaf0" />
+            <circle class="anim-star" cx="685" cy="220" r="1.8" fill="#f6d799" />
+
+            <!-- Bedside Lamp & Warm Glow -->
+            <circle cx="1010" cy="560" r="110" fill="#f6d799" opacity="0.22" />
+            <rect x="975" y="610" width="75" height="95" rx="10" fill="#463554" />
+            <polygon points="992,555 1032,555 1044,585 980,585" fill="#ffe7a3" />
+            <line x1="1012" y1="585" x2="1012" y2="610" stroke="#c8a882" stroke-width="6" />
+
+            <!-- Cosy Bed, Pillow & Sleeping Boy -->
+            <rect x="460" y="665" width="490" height="95" rx="18" fill="#32254b" />
+            <rect x="485" y="615" width="115" height="45" rx="18" fill="#f6efe6" />
+            <!-- Sleeping Head -->
+            <g transform="translate(555, 622)">
+              <circle cx="0" cy="0" r="38" fill="#fbd4bc" />
+              <path d="M-38,-6 Q-38,-44 0,-44 Q38,-44 38,-6 Q16,-22 -8,-18 Q-24,-25 -38,-6 Z" fill="#5a3b2e" />
+              <g id="p5b-open-eyes">
+                <circle cx="-12" cy="-2" r="4" fill="#2b1e2d" />
+                <circle cx="12" cy="-2" r="4" fill="#2b1e2d" />
+              </g>
+              <g id="p5b-sleep-eyes" opacity="0">
+                <path d="M-18,-2 Q-12,3 -6,-2" stroke="#5a3b2e" stroke-width="3" fill="none" stroke-linecap="round" />
+                <path d="M6,-2 Q12,3 18,-2" stroke="#5a3b2e" stroke-width="3" fill="none" stroke-linecap="round" />
+              </g>
+              <path d="M-5,13 Q0,17 5,13" stroke="#7d4a4a" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            </g>
+            <!-- Blanket & Gentle Breathing Chest -->
+            <g id="p5b-sleeping-chest">
+              <path id="p5b-blanket" d="M580,625 Q750,595 935,630 L935,705 L575,705 Z" fill="#557ac7" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="scene-ui">
+        <div class="ending-card">
+          <h2 id="p5b-headline" class="story-title">{{ config.endings.no.headline }}</h2>
+          <p id="p5b-subtitle" class="story-subtitle" style="margin: 0.7rem auto 0;">{{ config.endings.no.subtitle }}</p>
+        </div>
+      </div>
+
+      <div id="p5b-actions" class="ending-actions">
+        <button class="magic-btn btn-open-letter" type="button" data-burst="sleepy">{{ config.endings.no.cta }}</button>
+        <button class="pill-btn btn-replay" type="button">↺ Replay Story</button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PERSONALISED POSTCARD / LETTER MODAL
+         ==================================================================== -->
+    <div id="letter-modal" class="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+      <div class="letter-paper">
+        <button id="letter-close-btn" class="letter-close" type="button" aria-label="Close letter">✕</button>
+        <div class="letter-wax-seal" aria-hidden="true">💌</div>
+        <h3 id="letter-title" class="letter-greeting">{{ config.final_letter.greeting }}</h3>
+        <div class="letter-body">
+          {% for paragraph in config.final_letter.paragraphs %}
+            <p>{{ paragraph }}</p>
+          {% endfor %}
+        </div>
+        <p class="letter-signoff">{{ config.final_letter.signoff }} {{ config.sender_name }}</p>
+        <p class="letter-ps">{{ config.final_letter.postscript }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='js/animation-engine.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/interactions.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/scene-manager.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

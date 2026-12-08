@@ -1,0 +1,505 @@
+/* ==========================================================================
+   SCENES & LAYERED ENVIRONMENT ARCHITECTURE
+   ========================================================================== */
+
+#app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--midnight-navy);
+}
+
+/* Global Canvas Particle Layer */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 45;
+  pointer-events: none;
+}
+
+/* Transition Overlay (Petal Wipe / Light Flare / Soft Blur) */
+#scene-transition-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at center, rgba(255, 240, 214, 0.96) 0%, rgba(244, 143, 177, 0.88) 48%, rgba(37, 23, 73, 0.98) 100%);
+}
+
+/* Top HUD Controls */
+.top-hud {
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top));
+  left: max(1rem, env(safe-area-inset-left));
+  right: max(1rem, env(safe-area-inset-right));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.top-hud > * {
+  pointer-events: auto;
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.chapter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(15, 18, 42, 0.46);
+  border: 1px solid rgba(246, 215, 153, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--champagne-gold);
+}
+
+.chapter-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rose-pink);
+  box-shadow: 0 0 10px var(--rose-pink);
+}
+
+/* Scene Base */
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.scene.is-active {
+  display: block;
+  opacity: 1;
+}
+
+/* Multi-layered SVG Stage */
+.scene-layers {
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  overflow: hidden;
+}
+
+.scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Scene UI Overlay */
+.scene-ui {
+  position: relative;
+  z-index: 35;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 1.5rem 2.5rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.scene-ui button,
+.scene-ui a,
+.scene-ui .interactive-card {
+  pointer-events: auto;
+}
+
+/* Frosted Editorial Card */
+.editorial-card {
+  background: rgba(18, 17, 42, 0.42);
+  border: 1px solid rgba(246, 215, 153, 0.32);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 28px;
+  padding: clamp(1.4rem, 3.5vw, 2.5rem) clamp(1.4rem, 4vw, 3.2rem);
+  box-shadow: 0 24px 60px rgba(8, 10, 28, 0.42);
+  max-width: 720px;
+  transition: background 1.2s ease, border-color 1.2s ease, color 1.2s ease;
+}
+
+/* ==========================================================================
+   PAGE 01: WELCOME TO SUSIE'S WORLD (DAY / NIGHT MODES)
+   ========================================================================== */
+.scene--welcome.is-day .editorial-card {
+  background: rgba(255, 250, 244, 0.68);
+  border-color: rgba(255, 255, 255, 0.85);
+  color: var(--ink-dark);
+  box-shadow: 0 24px 60px rgba(48, 78, 118, 0.2);
+}
+
+.scene--welcome.is-day .story-title {
+  text-shadow: 0 4px 20px rgba(255, 255, 255, 0.65);
+}
+
+.scene--welcome.is-day .story-subtitle {
+  color: #3a3242;
+}
+
+.scene--welcome .cta-wrap {
+  margin-top: 1.75rem;
+}
+
+/* Day / Night Toggle Switch */
+.day-night-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 215, 153, 0.5);
+  background: rgba(16, 20, 48, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink-light);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-spring), border-color 0.3s, background 0.3s;
+}
+
+.day-night-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--champagne-gold);
+}
+
+/* ==========================================================================
+   PAGE 02: THE SECRET GARDEN
+   ========================================================================== */
+.scene--garden .scene-ui {
+  justify-content: space-between;
+  padding-top: 4.8rem;
+  padding-bottom: max(1.6rem, env(safe-area-inset-bottom));
+}
+
+.garden-header {
+  max-width: 600px;
+  padding: 1.1rem 1.8rem;
+  border-radius: 24px;
+  background: rgba(15, 24, 34, 0.48);
+  border: 1px solid rgba(246, 215, 153, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.garden-header .story-title {
+  font-size: clamp(1.75rem, 3.8vw, 2.85rem);
+}
+
+.garden-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.discovery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  background: rgba(16, 26, 36, 0.64);
+  border: 1px solid rgba(135, 173, 141, 0.55);
+  backdrop-filter: blur(10px);
+  font-size: 0.88rem;
+  color: var(--champagne-gold);
+}
+
+.discovery-bar {
+  width: 72px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.discovery-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--sage-green), var(--champagne-gold), var(--rose-pink));
+  transition: width 0.45s var(--ease-spring);
+}
+
+/* Interactive SVG hotspots inside Page 02 */
+.interactive-hotspot {
+  cursor: pointer;
+  transition: filter 0.3s ease;
+}
+
+.interactive-hotspot:hover {
+  filter: drop-shadow(0 0 12px rgba(246, 215, 153, 0.85));
+}
+
+/* Romantic Toast Popup for Hidden Objects */
+.romantic-toast {
+  position: fixed;
+  bottom: 5.8rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(18px);
+  z-index: 65;
+  max-width: min(90vw, 440px);
+  padding: 1rem 1.5rem;
+  border-radius: 20px;
+  background: rgba(24, 18, 48, 0.88);
+  border: 1px solid rgba(246, 215, 153, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--ink-light);
+  text-align: center;
+  box-shadow: 0 18px 44px rgba(8, 10, 28, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-spring);
+}
+
+.romantic-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   PAGE 03: SOMEONE HAS A FLOWER FOR YOU
+   ========================================================================== */
+.scene--flower .scene-ui {
+  justify-content: flex-start;
+  padding-top: 5.2rem;
+}
+
+.flower-dialogue-box {
+  max-width: 560px;
+  padding: 1.25rem 2rem;
+  border-radius: 24px;
+  background: rgba(18, 16, 42, 0.52);
+  border: 1px solid rgba(244, 143, 177, 0.38);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.flower-dialogue-box .story-title {
+  font-size: clamp(1.8rem, 3.8vw, 2.9rem);
+}
+
+.scene--flower .cta-bottom {
+  position: absolute;
+  bottom: max(2rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scene--flower .cta-bottom.is-ready {
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   PAGE 04: ONE LITTLE QUESTION
+   ========================================================================== */
+.scene--question .editorial-card {
+  background: rgba(30, 19, 56, 0.48);
+  border-color: rgba(244, 143, 177, 0.48);
+}
+
+.question-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.32em;
+  margin-bottom: 2rem;
+}
+
+.question-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.choice-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.15rem;
+}
+
+/* ==========================================================================
+   PAGE 05: TWO DIFFERENT ENDINGS + POSTCARD MODAL
+   ========================================================================== */
+.scene--ending .scene-ui {
+  justify-content: flex-start;
+  padding-top: 5.2rem;
+}
+
+.ending-card {
+  max-width: 600px;
+  padding: 1.5rem 2.2rem;
+  border-radius: 26px;
+  background: rgba(15, 16, 40, 0.52);
+  border: 1px solid rgba(246, 215, 153, 0.36);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ending-actions {
+  position: absolute;
+  bottom: max(1.8rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  width: max-content;
+  max-width: 92vw;
+}
+
+/* Personalised Keepsake Postcard Modal */
+.letter-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(8, 10, 26, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.letter-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.letter-paper {
+  position: relative;
+  width: min(100%, 580px);
+  max-height: 86dvh;
+  overflow-y: auto;
+  padding: clamp(1.75rem, 4vw, 2.8rem);
+  border-radius: 24px;
+  background: linear-gradient(165deg, #fffaf2 0%, #f8ebd9 100%);
+  color: #2c2233;
+  border: 2px solid rgba(216, 90, 130, 0.28);
+  box-shadow:
+    0 30px 70px rgba(6, 8, 22, 0.65),
+    inset 0 0 40px rgba(246, 215, 153, 0.25);
+  transform: translateY(24px) scale(0.96);
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.letter-modal.is-open .letter-paper {
+  transform: translateY(0) scale(1);
+}
+
+.letter-wax-seal {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 35%, #f07b9d, #b83b62);
+  color: #fff6ea;
+  font-size: 1.35rem;
+  box-shadow: 0 6px 16px rgba(184, 59, 98, 0.4);
+}
+
+.letter-greeting {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  color: #8c2d52;
+  margin-bottom: 1rem;
+}
+
+.letter-body p {
+  font-size: 1rem;
+  line-height: 1.72;
+  color: #3b3042;
+  margin-bottom: 0.95rem;
+}
+
+.letter-signoff {
+  margin-top: 1.25rem;
+  font-family: var(--font-script);
+  font-size: 1.85rem;
+  color: #b83b62;
+}
+
+.letter-ps {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: #6b5b73;
+  font-style: italic;
+}
+
+.letter-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(44, 34, 51, 0.16);
+  background: rgba(255, 255, 255, 0.7);
+  color: #2c2233;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.letter-close:hover {
+  transform: scale(1.08);
+  background: #ffffff;
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .editorial-card {
+    padding: 1.35rem 1.25rem;
+    border-radius: 22px;
+  }
+
+  .magic-btn {
+    padding: 0.85rem 1.65rem;
+  }
+
+  .chapter-badge {
+    font-size: 0.72rem;
+    padding: 0.42rem 0.75rem;
+  }
+}
